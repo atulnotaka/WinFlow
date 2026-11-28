@@ -22,30 +22,44 @@ On macOS and iOS, **Apple Shortcuts** makes it effortless to build quick daily a
 
 ## Quick Start
 
-1. **Clone the repository:**
+### Option 1: Windows Desktop App (`WinFlow.exe`)
+
+1. **Download** `WinFlow-windows.zip` from [Releases](https://github.com/atulnotaka/WinFlow/releases) (or build locally with `.\build.ps1`).
+2. **Extract & Run** `WinFlow.exe` directly, or run `install.ps1` to install it to `%LOCALAPPDATA%\WinFlow` and add a **Start Menu** shortcut:
    ```powershell
-   git clone https://github.com/atulnotaka/WinFlow.git
-   cd WinFlow
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+3. **Features in the App:**
+   - **System Tray Companion:** Runs quietly in the tray with 1-click access to all your recipes.
+   - **Visual Recipe Builder:** Create, delete, and schedule recurring recipes without editing JSON.
+   - **Quick Notification Tab:** Send custom Windows Toast notifications anytime.
+   - **Run at Startup:** Toggle automatic startup with Windows.
+
+### Option 2: Build From Source (Zero External Dependencies)
+
+```powershell
+git clone https://github.com/atulnotaka/WinFlow.git
+cd WinFlow
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+This compiles `dist\WinFlow\WinFlow.exe` using Windows' built-in .NET Framework C# compiler and packages `dist\WinFlow-windows.zip`.
+
+### Option 3: CLI Usage (PowerShell)
+
+1. **List available shortcut recipes:**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\src\winflow.ps1 list
    ```
 
-2. **List available shortcut recipes:**
+2. **Run a recipe:**
    ```powershell
-   .\src\winflow.ps1 list
+   powershell -ExecutionPolicy Bypass -File .\src\winflow.ps1 run eye-break-20-20-20
    ```
 
-3. **Run a recipe:**
+3. **Send a quick custom notification:**
    ```powershell
-   .\src\winflow.ps1 run eye-break-20-20-20
-   ```
-
-4. **Send a quick custom notification:**
-   ```powershell
-   .\src\winflow.ps1 notify -Title "Build Complete" -Message "Your project finished compiling!"
-   ```
-
-5. **Preview without firing a Windows toast (`-DryRun`):**
-   ```powershell
-   .\src\winflow.ps1 run morning-briefing -DryRun
+   powershell -ExecutionPolicy Bypass -File .\src\winflow.ps1 notify -Title "Build Complete" -Message "Your project finished compiling!"
    ```
 
 ## Starter Recipes

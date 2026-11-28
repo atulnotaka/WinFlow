@@ -1,0 +1,39 @@
+name: Build & Release WinFlow
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File .\tests\test-winflow.ps1
+
+      - name: Build WinFlow.exe & portable archive
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File .\build.ps1
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinFlow-windows
+          path: dist/WinFlow-windows.zip
+
+      - name: Create GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/WinFlow-windows.zip
+            dist/WinFlow/WinFlow.exe
