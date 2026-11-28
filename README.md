@@ -24,7 +24,7 @@ On macOS and iOS, **Apple Shortcuts** makes it effortless to build quick daily a
 
 1. **Clone the repository:**
    ```powershell
-   git clone https://github.com/<your-username>/WinFlow.git
+   git clone https://github.com/atulnotaka/WinFlow.git
    cd WinFlow
    ```
 
