@@ -3,6 +3,7 @@
   "title": "Good Morning, {user}",
   "message": "Date: {date} | Time: {time} | PC: {computer} | Battery: {battery}",
   "category": "productivity",
+  "displayMode": "center",
   "sound": "Default",
   "actions": [
     {

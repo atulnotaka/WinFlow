@@ -3,6 +3,7 @@
   "title": "Battery Health Guard",
   "message": "Battery is at {battery}. Consider unplugging your charger to preserve battery lifespan.",
   "category": "system",
+  "displayMode": "center",
   "sound": "Default",
   "actions": [
     {
