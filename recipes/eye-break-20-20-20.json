@@ -1,0 +1,13 @@
+{
+  "name": "eye-break-20-20-20",
+  "title": "20-20-20 Eye Break",
+  "message": "Look at something 20 feet away for 20 seconds, {user}.",
+  "category": "health",
+  "sound": "Default",
+  "actions": [
+    {
+      "label": "Done",
+      "action": "dismiss"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "morning-briefing",
+  "title": "Good Morning, {user}",
+  "message": "Date: {date} | Time: {time} | PC: {computer} | Battery: {battery}",
+  "category": "productivity",
+  "sound": "Default",
+  "actions": [
+    {
+      "label": "Dismiss",
+      "action": "dismiss"
+    }
+  ]
+}

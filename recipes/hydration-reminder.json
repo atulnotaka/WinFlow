@@ -1,0 +1,13 @@
+{
+  "name": "hydration-reminder",
+  "title": "Hydration Check",
+  "message": "It's {time} — take a quick sip of water!",
+  "category": "health",
+  "sound": "Default",
+  "actions": [
+    {
+      "label": "Done",
+      "action": "dismiss"
+    }
+  ]
+}

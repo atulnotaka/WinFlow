@@ -1,0 +1,14 @@
+# Windows
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# Logs & temp files
+*.log
+*.tmp
+temp/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp

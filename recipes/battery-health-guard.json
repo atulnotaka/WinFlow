@@ -1,0 +1,13 @@
+{
+  "name": "battery-health-guard",
+  "title": "Battery Health Guard",
+  "message": "Battery is at {battery}. Consider unplugging your charger to preserve battery lifespan.",
+  "category": "system",
+  "sound": "Default",
+  "actions": [
+    {
+      "label": "Got it",
+      "action": "dismiss"
+    }
+  ]
+}
