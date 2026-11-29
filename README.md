@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/winflow.png" width="96" alt="WinFlow logo" />
+</p>
+
 # WinFlow
 
 > An open-source, Apple Shortcuts-style custom notification and micro-automation tool for Windows.
