@@ -16,6 +16,8 @@ if (-not (Test-Path $cscPath)) {
 }
 
 if (Test-Path $DistDir) {
+    Stop-Process -Name "WinFlow" -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 300
     Remove-Item -Path $DistDir -Recurse -Force
 }
 New-Item -ItemType Directory -Force -Path $PackageDir | Out-Null

@@ -538,7 +538,7 @@ namespace WinFlow
             PictureBox pic = new PictureBox { Size = new Size(32, 32), Location = new Point(pad, pad), SizeMode = PictureBoxSizeMode.Zoom, BackColor = _theme.CardBg };
             if (File.Exists(iconPath))
             {
-                try { pic.Image = Image.FromFile(iconPath); } catch { }
+                try { using (var ms = new MemoryStream(File.ReadAllBytes(iconPath))) { pic.Image = Image.FromStream(ms); } } catch { }
             }
 
             Label lblBadge = new Label
@@ -724,7 +724,7 @@ namespace WinFlow
             PictureBox logoBox = new PictureBox { Size = new Size(32, 32), Location = new Point(16, 18), SizeMode = PictureBoxSizeMode.Zoom };
             if (File.Exists(_iconPngPath))
             {
-                try { logoBox.Image = Image.FromFile(_iconPngPath); } catch { }
+                try { using (var ms = new MemoryStream(File.ReadAllBytes(_iconPngPath))) { logoBox.Image = Image.FromStream(ms); } } catch { }
             }
 
             _lblBrand = new Label { Text = "WinFlow", Font = new Font("Segoe UI Semibold", 12.5F), AutoSize = true, Location = new Point(56, 15) };
