@@ -716,7 +716,11 @@ namespace WinFlow
             DoubleBuffered = true;
 
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
-            Load += (s, e) => Win11Native.ApplyWin11Frame(this, _theme.IsDark);
+            Load += (s, e) =>
+            {
+                Win11Native.ApplyWin11Frame(this, _theme.IsDark);
+                ActiveControl = _btnNavRecipes;
+            };
 
             // Left Sidebar
             _sidebar = new Panel { Dock = DockStyle.Left, Width = 216 };
@@ -807,9 +811,9 @@ namespace WinFlow
         {
             _viewRecipes = new Panel { Dock = DockStyle.Fill };
 
-            Panel toolbar = new Panel { Location = new Point(0, 0), Size = new Size(690, 42), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+            Panel toolbar = new Panel { Dock = DockStyle.Top, Height = 46 };
 
-            _searchBox = new FluentSearchBox { Location = new Point(0, 4), Width = 280, Anchor = AnchorStyles.Top | AnchorStyles.Left };
+            _searchBox = new FluentSearchBox { Location = new Point(0, 4), Width = 280 };
             _searchBox.SearchChanged += (s, e) => RenderRecipeCards();
 
             _btnRefresh = new FluentButton { Text = "↻", Size = new Size(34, 34), Location = new Point(290, 4), ShowBorder = true, Font = new Font("Segoe UI", 11F) };
@@ -817,23 +821,27 @@ namespace WinFlow
 
             _lblCount = new Label { Text = "0 recipes", AutoSize = true, Location = new Point(336, 12), Font = new Font("Segoe UI", 9.2F) };
 
-            _btnCreate = new FluentButton { Text = "+ Create recipe", Size = new Size(134, 34), Location = new Point(556, 4), Anchor = AnchorStyles.Top | AnchorStyles.Right, Font = new Font("Segoe UI Semibold", 9.2F) };
+            _btnCreate = new FluentButton { Text = "+ Create recipe", Size = new Size(134, 34), Font = new Font("Segoe UI Semibold", 9.2F) };
             _btnCreate.Click += (s, e) => ShowRecipeDialog(null);
 
+            toolbar.SizeChanged += (s, e) =>
+            {
+                _btnCreate.Location = new Point(Math.Max(420, toolbar.ClientSize.Width - _btnCreate.Width), 4);
+            };
             toolbar.Controls.AddRange(new Control[] { _searchBox, _btnRefresh, _lblCount, _btnCreate });
 
             _cardsFlow = new FlowLayoutPanel
             {
-                Location = new Point(0, 52),
-                Size = new Size(690, 480),
-                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
+                Dock = DockStyle.Fill,
                 AutoScroll = true,
                 FlowDirection = FlowDirection.TopDown,
-                WrapContents = false
+                WrapContents = false,
+                Padding = new Padding(0, 6, 0, 0)
             };
             _cardsFlow.SizeChanged += (s, e) => ResizeCards();
 
-            _viewRecipes.Controls.AddRange(new Control[] { toolbar, _cardsFlow });
+            _viewRecipes.Controls.Add(_cardsFlow);
+            _viewRecipes.Controls.Add(toolbar);
             _mainHost.Controls.Add(_viewRecipes);
         }
 
